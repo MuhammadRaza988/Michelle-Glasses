@@ -1,0 +1,238 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id            String         @id @default(cuid())
+  email         String         @unique
+  name          String?
+  createdAt     DateTime       @default(now())
+  updatedAt     DateTime       @updatedAt
+  addresses     Address[]
+  cartItems     CartItem[]
+  orders        Order[]
+  prescriptions Prescription[]
+
+  @@map("users")
+}
+
+model Product {
+  id          String      @id @default(cuid())
+  name        String
+  description String?
+  price       Decimal     @db.Decimal(10, 2)
+  image       String?
+  category    String
+  isActive    Boolean     @default(true)
+  createdAt   DateTime    @default(now())
+  updatedAt   DateTime    @updatedAt
+  cartItems   CartItem[]
+  orderItems  OrderItem[]
+
+  @@map("products")
+}
+
+model CartItem {
+  id               String   @id @default(cuid())
+  quantity         Int      @default(1)
+  createdAt        DateTime @default(now())
+  updatedAt        DateTime @updatedAt
+  userId           String
+  productId        String
+  prescriptionData Json?
+  lensSelections   Json?
+  usageType        String?
+  submissionMethod String?
+  product          Product  @relation(fields: [productId], references: [id], onDelete: Cascade)
+  user             User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, productId])
+  @@map("cart_items")
+}
+
+model Order {
+  id          String      @id @default(cuid())
+  orderNumber String      @unique
+  status      OrderStatus @default(PENDING)
+  totalAmount Decimal     @db.Decimal(10, 2)
+  currency    String      @default("CNY")
+  createdAt   DateTime    @default(now())
+  updatedAt   DateTime    @updatedAt
+  userId      String
+  addressId   String?
+  orderItems  OrderItem[]
+  address     Address?    @relation(fields: [addressId], references: [id])
+  user        User        @relation(fields: [userId], references: [id], onDelete: Cascade)
+  payments    Payment[]
+
+  @@map("orders")
+}
+
+model OrderItem {
+  id               String   @id @default(cuid())
+  quantity         Int
+  price            Decimal  @db.Decimal(10, 2)
+  createdAt        DateTime @default(now())
+  orderId          String
+  productId        String
+  prescriptionData Json?
+  lensSelections   Json?
+  usageType        String?
+  submissionMethod String?
+  order            Order    @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  product          Product  @relation(fields: [productId], references: [id])
+
+  @@map("order_items")
+}
+
+model Address {
+  id           String      @id @default(cuid())
+  type         AddressType @default(SHIPPING)
+  firstName    String
+  lastName     String
+  company      String?
+  addressLine1 String
+  addressLine2 String?
+  city         String
+  state        String
+  postalCode   String
+  country      String
+  phone        String?
+  isDefault    Boolean     @default(false)
+  createdAt    DateTime    @default(now())
+  updatedAt    DateTime    @updatedAt
+  userId       String
+  user         User        @relation(fields: [userId], references: [id], onDelete: Cascade)
+  orders       Order[]
+
+  @@map("addresses")
+}
+
+model Payment {
+  id            String        @id @default(cuid())
+  amount        Decimal       @db.Decimal(10, 2)
+  currency      String        @default("CNY")
+  method        PaymentMethod
+  status        PaymentStatus @default(PENDING)
+  transactionId String?
+  createdAt     DateTime      @default(now())
+  updatedAt     DateTime      @updatedAt
+  orderId       String
+  order         Order         @relation(fields: [orderId], references: [id], onDelete: Cascade)
+
+  @@map("payments")
+}
+
+model Prescription {
+  id        String   @id @default(cuid())
+  type      String
+  od        Json?
+  os        Json?
+  pd        Json?
+  prism     Json?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@map("prescriptions")
+}
+
+model LensType {
+  id           String        @id @default(cuid())
+  title        String
+  description  String
+  iconName     String
+  isActive     Boolean       @default(true)
+  sortOrder    Int           @default(0)
+  createdAt    DateTime      @default(now())
+  updatedAt    DateTime      @updatedAt
+  lensSubtypes LensSubtype[]
+  pricingRules PricingRule[]
+
+  @@map("lens_types")
+}
+
+model LensSubtype {
+  id           String        @id @default(cuid())
+  name         String
+  description  String?
+  isActive     Boolean       @default(true)
+  sortOrder    Int           @default(0)
+  createdAt    DateTime      @default(now())
+  updatedAt    DateTime      @updatedAt
+  lensTypeId   String
+  lensType     LensType      @relation(fields: [lensTypeId], references: [id], onDelete: Cascade)
+  lensPackages LensPackage[]
+
+  @@map("lens_subtypes")
+}
+
+model LensPackage {
+  id            String      @id @default(cuid())
+  title         String
+  description   String
+  iconName      String
+  price         Decimal     @db.Decimal(10, 2)
+  originalPrice Decimal?    @db.Decimal(10, 2)
+  isRecommended Boolean     @default(false)
+  color         String?
+  colors        Json? // Array of color objects with class and tooltip
+  badge         String?
+  sortOrder     Int         @default(0)
+  isActive      Boolean     @default(true)
+  createdAt     DateTime    @default(now())
+  updatedAt     DateTime    @updatedAt
+  lensSubtypeId String
+  lensSubtype   LensSubtype @relation(fields: [lensSubtypeId], references: [id], onDelete: Cascade)
+
+  @@map("lens_packages")
+}
+
+model PricingRule {
+  id            String   @id @default(cuid())
+  parameterType String // SPH, CYL, ADD, PD, PRISM_VERTICAL, PRISM_HORIZONTAL, etc.
+  minValue      Decimal  @db.Decimal(10, 3)
+  maxValue      Decimal  @db.Decimal(10, 3)
+  price         Decimal  @db.Decimal(10, 2)
+  isActive      Boolean  @default(true)
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+  lensTypeId    String
+  lensType      LensType @relation(fields: [lensTypeId], references: [id], onDelete: Cascade)
+
+  @@map("pricing_rules")
+}
+
+enum OrderStatus {
+  PENDING
+  CONFIRMED
+  PROCESSING
+  SHIPPED
+  DELIVERED
+  CANCELLED
+  REFUNDED
+}
+
+enum PaymentStatus {
+  PENDING
+  COMPLETED
+  FAILED
+  REFUNDED
+}
+
+enum PaymentMethod {
+  CREDIT_CARD
+  WALLET
+  BANK_TRANSFER
+}
+
+enum AddressType {
+  SHIPPING
+  BILLING
+}
