@@ -65,9 +65,6 @@ const ManualPrescription = ({ onBack, lensType, onAddToCart }) => {
         if (!pricingResponse.ok) throw new Error("Failed to fetch pricing rules");
 
         const allPricingRules = await pricingResponse.json();
-        console.log("Pricing Rules:", allPricingRules);
-        console.log("For:", lensType);
-
         const pricingRule = allPricingRules.filter((rule) => rule.lensType.title === lensType);
 
         const pdRules = pricingRule.filter((rule) => rule.parameterType === "PD");
