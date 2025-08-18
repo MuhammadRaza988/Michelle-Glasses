@@ -60,11 +60,12 @@ export async function PUT(request: Request, { params }: { params: Promise<{ id: 
         ...(title !== undefined && { title }),
         ...(description !== undefined && { description }),
         ...(iconName !== undefined && { iconName }),
-        ...(price !== undefined && {
-          price: price !== null ? parseFloat(price) : { set: undefined }
-        }),
+        ...(price !== undefined && { price: parseFloat(price.toString()) }),
         ...(originalPrice !== undefined && {
-          originalPrice: originalPrice !== null ? parseFloat(originalPrice) : { set: undefined }
+          originalPrice:
+            originalPrice !== null && originalPrice !== ""
+              ? parseFloat(originalPrice.toString())
+              : null
         }),
         ...(isRecommended !== undefined && { isRecommended }),
         ...(color !== undefined && { color }),

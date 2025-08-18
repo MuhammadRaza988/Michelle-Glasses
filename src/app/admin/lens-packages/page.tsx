@@ -480,26 +480,38 @@ export default function GlobalLensPackagesPage() {
 
                       <TableCell>
                         {isEditing ? (
-                          <div className="space-y-2">
+                          <div className="space-y-2 min-w-[200px]">
                             <Input
                               type="number"
                               placeholder="Price"
-                              value={editingPackage.price || pkg.price}
+                              className="text-lg font-semibold h-12 px-4"
+                              value={
+                                editingPackage.price !== undefined
+                                  ? editingPackage.price
+                                  : pkg.price
+                              }
                               onChange={(e) =>
                                 setEditingPackage({
                                   ...editingPackage,
-                                  price: parseFloat(e.target.value)
+                                  price:
+                                    e.target.value === "" ? undefined : parseFloat(e.target.value)
                                 })
                               }
                             />
                             <Input
                               type="number"
                               placeholder="Original Price"
-                              value={editingPackage.originalPrice || pkg.originalPrice || ""}
+                              className="text-base h-10 px-3"
+                              value={
+                                editingPackage.originalPrice !== undefined
+                                  ? editingPackage.originalPrice
+                                  : pkg.originalPrice || ""
+                              }
                               onChange={(e) =>
                                 setEditingPackage({
                                   ...editingPackage,
-                                  originalPrice: parseFloat(e.target.value)
+                                  originalPrice:
+                                    e.target.value === "" ? undefined : parseFloat(e.target.value)
                                 })
                               }
                             />
@@ -612,13 +624,7 @@ export default function GlobalLensPackagesPage() {
             </CardHeader>
             <CardContent>
               <div className="text-2xl font-bold">
-                $
-                {Number(
-                  lensPackages.reduce(
-                    (sum, pkg) => sum + (typeof pkg.price === "number" ? pkg.price : 0),
-                    0
-                  )
-                ).toFixed(2)}
+                ${lensPackages.reduce((sum, pkg) => sum + parseFloat(pkg.price), 0)}
               </div>
               <p className="text-xs text-muted-foreground">Combined package value</p>
             </CardContent>

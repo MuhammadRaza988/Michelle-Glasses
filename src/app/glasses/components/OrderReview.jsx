@@ -14,19 +14,24 @@ const OrderReview = ({ onBack, orderData, onAddToCart }) => {
     packagePrice
   } = orderData;
 
+  console.log(
+    lensType,
+    submissionMethod,
+    prescriptionData,
+    prismCost,
+    selectedLensOption,
+    selectedPackage,
+    packagePrice
+  );
+
   // Calculate dynamic pricing based on prescription data
-  const priceBreakdown = prescriptionData
-    ? getPriceBreakdown(prescriptionData)
-    : {
-        basePrice: 39.0,
-        prescriptionCost: 0,
-        totalCost: 39.0,
-        details: {}
-      };
+  const priceBreakdown = getPriceBreakdown(prescriptionData);
 
   const calculateTotal = () => {
-    const transitionPrice = orderData.transitionPrice || 0;
-    const total = priceBreakdown.totalCost + packagePrice + transitionPrice;
+    const total =
+      (isNaN(parseFloat(packagePrice)) ? 0 : parseFloat(packagePrice)) +
+      (isNaN(parseFloat(priceBreakdown.totalCost)) ? 0 : parseFloat(priceBreakdown.totalCost)) +
+      (isNaN(parseFloat(orderData.transitionPrice)) ? 0 : parseFloat(orderData.transitionPrice));
     return total.toFixed(2);
   };
 
@@ -53,7 +58,7 @@ const OrderReview = ({ onBack, orderData, onAddToCart }) => {
       case "sun":
         return "Sun";
       default:
-        return "Clear";
+        return null;
     }
   };
 
@@ -68,7 +73,7 @@ const OrderReview = ({ onBack, orderData, onAddToCart }) => {
       case "sun":
         return "FREE";
       default:
-        return "FREE";
+        return null;
     }
   };
 
@@ -79,7 +84,7 @@ const OrderReview = ({ onBack, orderData, onAddToCart }) => {
       case "most-popular":
         return "Most Popular Lenses";
       default:
-        return "Standard Lenses";
+        return null;
     }
   };
 
@@ -113,7 +118,7 @@ const OrderReview = ({ onBack, orderData, onAddToCart }) => {
         <div className="mb-8">
           <img
             src="/images/michel-glasses.webp"
-            alt="Michel - Logical jump demo glasses"
+            alt="Michelle - Logical jump demo glasses"
             className="w-80 h-60 object-contain"
           />
         </div>
@@ -238,15 +243,15 @@ const OrderReview = ({ onBack, orderData, onAddToCart }) => {
           {/* Product Info */}
           <div className="bg-gray-50 rounded-lg p-4">
             <div className="flex justify-between items-start mb-2">
-              <h3 className="text-lg font-medium text-gray-900">Michel - Logical jump demo</h3>
+              <h3 className="text-lg font-medium text-gray-900">Michelle - Logical jump demo</h3>
               <div className="text-lg font-medium text-gray-900">
                 CNY {priceBreakdown.basePrice.toFixed(2)}
               </div>
             </div>
 
             <div className="space-y-2 text-sm text-gray-600">
-              <div>• {lensType}</div>
-              <div>• {submissionMethod}</div>
+              <div>{lensType ? `• ${lensType}` : null}</div>
+              <div>{submissionMethod ? `• ${submissionMethod}` : null}</div>
             </div>
 
             {/* Prescription Cost Breakdown */}
@@ -290,18 +295,22 @@ const OrderReview = ({ onBack, orderData, onAddToCart }) => {
 
           {/* Lens Option Cost */}
           <div className="flex justify-between">
-            <span className="text-sm text-gray-600">• {getLensOptionDisplay()}</span>
+            <span className="text-sm text-gray-600">
+              {getLensOptionDisplay() ? `• ${getLensOptionDisplay()}` : null}
+            </span>
             <span className="text-sm text-gray-900">{getLensOptionPrice()}</span>
           </div>
 
           {/* Package Cost */}
           <div className="flex justify-between">
-            <span className="text-sm text-gray-600">• {getPackageDisplay()}</span>
-            <span className="text-sm text-gray-900">CNY {packagePrice.toFixed(2)}</span>
+            <span className="text-sm text-gray-600">
+              {getPackageDisplay() ? `• ${getPackageDisplay()}` : null}
+            </span>
+            <span className="text-sm text-gray-900">
+              CNY {parseFloat(packagePrice ?? 0).toFixed(2)}
+            </span>
           </div>
         </div>
-
-        {/* Grand Total Display */}
         <div className="flex justify-between items-center pt-4 border-t border-gray-200">
           <span className="text-lg font-semibold text-gray-900">Grand total</span>
           <span className="text-lg font-semibold text-gray-900">CNY {calculateTotal()}</span>

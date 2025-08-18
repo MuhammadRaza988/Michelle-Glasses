@@ -1,13 +1,13 @@
-"use client"
+"use client";
 
-import { useState } from "react"
-import { ArrowLeft, X, Upload, File } from "lucide-react"
-import LensTypeSelection from "./LensTypeSelection"
+import { useState } from "react";
+import { ArrowLeft, X, Upload, File } from "lucide-react";
+import LensTypeSelection from "./LensTypeSelection";
 
 const FileUpload = ({ onBack, lensType, onAddToCart }) => {
-  const [dragActive, setDragActive] = useState(false)
-  const [uploadedFile, setUploadedFile] = useState(null)
-  const [currentView, setCurrentView] = useState("file-upload")
+  const [dragActive, setDragActive] = useState(false);
+  const [uploadedFile, setUploadedFile] = useState(null);
+  const [currentView, setCurrentView] = useState("file-upload");
 
   if (currentView === "lens-type-selection") {
     return (
@@ -19,38 +19,38 @@ const FileUpload = ({ onBack, lensType, onAddToCart }) => {
         prescriptionData={null}
         onAddToCart={onAddToCart}
       />
-    )
+    );
   }
 
   const handleDrag = (e) => {
-    e.preventDefault()
-    e.stopPropagation()
+    e.preventDefault();
+    e.stopPropagation();
     if (e.type === "dragenter" || e.type === "dragover") {
-      setDragActive(true)
+      setDragActive(true);
     } else if (e.type === "dragleave") {
-      setDragActive(false)
+      setDragActive(false);
     }
-  }
+  };
 
   const handleDrop = (e) => {
-    e.preventDefault()
-    e.stopPropagation()
-    setDragActive(false)
+    e.preventDefault();
+    e.stopPropagation();
+    setDragActive(false);
 
     if (e.dataTransfer.files && e.dataTransfer.files[0]) {
-      setUploadedFile(e.dataTransfer.files[0])
+      setUploadedFile(e.dataTransfer.files[0]);
     }
-  }
+  };
 
   const handleFileSelect = (e) => {
     if (e.target.files && e.target.files[0]) {
-      setUploadedFile(e.target.files[0])
+      setUploadedFile(e.target.files[0]);
     }
-  }
+  };
 
   const removeFile = () => {
-    setUploadedFile(null)
-  }
+    setUploadedFile(null);
+  };
 
   return (
     <div className="min-h-screen bg-white flex">
@@ -60,7 +60,7 @@ const FileUpload = ({ onBack, lensType, onAddToCart }) => {
           <div className="relative">
             <img
               src="/images/michel-glasses.webp"
-              alt="Michel - Logical jump demo glasses"
+              alt="Michelle - Logical jump demo glasses"
               className="w-96 h-72 object-contain"
             />
           </div>
@@ -69,7 +69,7 @@ const FileUpload = ({ onBack, lensType, onAddToCart }) => {
         <div className="p-8 bg-white border-t border-gray-200">
           <div className="flex justify-between items-center mb-2">
             <div>
-              <h3 className="text-lg font-medium text-gray-900">Michel - Logical jump demo</h3>
+              <h3 className="text-lg font-medium text-gray-900">Michelle - Logical jump demo</h3>
             </div>
             <div className="text-lg font-medium text-gray-900">CNY 39.00</div>
           </div>
@@ -124,8 +124,8 @@ const FileUpload = ({ onBack, lensType, onAddToCart }) => {
                 dragActive
                   ? "border-purple-500 bg-purple-50"
                   : uploadedFile
-                    ? "border-green-500 bg-green-50"
-                    : "border-gray-300 bg-gray-50 hover:border-gray-400"
+                  ? "border-green-500 bg-green-50"
+                  : "border-gray-300 bg-gray-50 hover:border-gray-400"
               }`}
               onDragEnter={handleDrag}
               onDragLeave={handleDrag}
@@ -139,9 +139,14 @@ const FileUpload = ({ onBack, lensType, onAddToCart }) => {
                   </div>
                   <div>
                     <p className="text-lg font-medium text-gray-900">{uploadedFile.name}</p>
-                    <p className="text-sm text-gray-600">{(uploadedFile.size / 1024 / 1024).toFixed(2)} MB</p>
+                    <p className="text-sm text-gray-600">
+                      {(uploadedFile.size / 1024 / 1024).toFixed(2)} MB
+                    </p>
                   </div>
-                  <button onClick={removeFile} className="text-sm text-red-600 hover:text-red-700 underline">
+                  <button
+                    onClick={removeFile}
+                    className="text-sm text-red-600 hover:text-red-700 underline"
+                  >
                     Remove file
                   </button>
                 </div>
@@ -151,7 +156,9 @@ const FileUpload = ({ onBack, lensType, onAddToCart }) => {
                     <Upload className="w-12 h-12 text-gray-400" />
                   </div>
                   <div>
-                    <p className="text-lg font-medium text-gray-900">Drag and drop your prescription here</p>
+                    <p className="text-lg font-medium text-gray-900">
+                      Drag and drop your prescription here
+                    </p>
                     <p className="text-sm text-gray-600">or click to browse files</p>
                   </div>
                   <input
@@ -210,7 +217,9 @@ const FileUpload = ({ onBack, lensType, onAddToCart }) => {
           <button
             onClick={() => setCurrentView("lens-type-selection")}
             className={`w-full py-3 px-4 rounded-lg font-medium transition-colors ${
-              uploadedFile ? "bg-black text-white hover:bg-gray-800" : "bg-gray-300 text-gray-500 cursor-not-allowed"
+              uploadedFile
+                ? "bg-black text-white hover:bg-gray-800"
+                : "bg-gray-300 text-gray-500 cursor-not-allowed"
             }`}
             disabled={!uploadedFile}
           >
@@ -219,7 +228,7 @@ const FileUpload = ({ onBack, lensType, onAddToCart }) => {
         </div>
       </div>
     </div>
-  )
-}
+  );
+};
 
-export default FileUpload
+export default FileUpload;

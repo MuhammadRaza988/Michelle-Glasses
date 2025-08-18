@@ -64,14 +64,14 @@ const LensTypeSelection = ({
         <div className="flex-1 flex items-center justify-center p-8">
           <img
             src="/images/michel-glasses.webp"
-            alt="Michel - Logical jump demo glasses"
+            alt="Michelle - Logical jump demo glasses"
             className="w-96 h-72 object-contain"
           />
         </div>
 
         <div className="p-8 bg-white border-t border-gray-200">
           <div className="flex justify-between items-center mb-2">
-            <h3 className="text-lg font-medium text-gray-900">Michel - Logical jump demo</h3>
+            <h3 className="text-lg font-medium text-gray-900">Michelle - Logical jump demo</h3>
             <div className="text-lg font-medium text-gray-900">CNY 39.00</div>
           </div>
 

@@ -1,25 +1,32 @@
-"use client"
+"use client";
 
-import { useState } from "react"
-import { ArrowLeft, X } from "lucide-react"
-import OrderReview from "./OrderReview"
+import { useState } from "react";
+import { ArrowLeft, X } from "lucide-react";
+import OrderReview from "./OrderReview";
 
-const BlueLightPackageSelection = ({ onBack, lensType, submissionMethod, prismCost = 0, onAddToCart }) => {
-  const [selectedPackage, setSelectedPackage] = useState("blue-plus")
-  const [currentView, setCurrentView] = useState("package-selection")
+const BlueLightPackageSelection = ({
+  onBack,
+  lensType,
+  submissionMethod,
+  prismCost = 0,
+  onAddToCart
+}) => {
+  const [selectedPackage, setSelectedPackage] = useState("blue-plus");
+  const [currentView, setCurrentView] = useState("package-selection");
 
   const packageOptions = [
     {
       id: "blue-standard",
       title: "Blue Standard",
-      description: "Everyday protection with special technology that reduces exposure to blue-violet light.",
+      description:
+        "Everyday protection with special technology that reduces exposure to blue-violet light.",
       price: "22.95",
       icon: (
         <div className="w-8 h-8 border-2 border-blue-300 rounded-full flex items-center justify-center bg-blue-50">
           <div className="w-4 h-4 bg-blue-300 rounded-full"></div>
         </div>
       ),
-      badge: null,
+      badge: null
     },
     {
       id: "blue-plus",
@@ -32,16 +39,17 @@ const BlueLightPackageSelection = ({ onBack, lensType, submissionMethod, prismCo
           <div className="w-4 h-4 bg-blue-500 rounded-full"></div>
         </div>
       ),
-      badge: "Recommended to you",
-    },
-  ]
+      badge: "Recommended to you"
+    }
+  ];
 
   const calculateTotal = () => {
-    const basePrice = 39.0
-    const selectedPackagePrice = packageOptions.find((pkg) => pkg.id === selectedPackage)?.price || "0"
-    const packagePrice = Number.parseFloat(selectedPackagePrice)
-    return (basePrice + prismCost + packagePrice).toFixed(2)
-  }
+    const basePrice = 39.0;
+    const selectedPackagePrice =
+      packageOptions.find((pkg) => pkg.id === selectedPackage)?.price || "0";
+    const packagePrice = Number.parseFloat(selectedPackagePrice);
+    return (basePrice + prismCost + packagePrice).toFixed(2);
+  };
 
   if (currentView === "order-review") {
     const orderData = {
@@ -50,12 +58,18 @@ const BlueLightPackageSelection = ({ onBack, lensType, submissionMethod, prismCo
       prismCost,
       selectedLensOption: "blue-light",
       selectedPackage,
-      packagePrice: Number.parseFloat(packageOptions.find((pkg) => pkg.id === selectedPackage)?.price || "0"),
-    }
+      packagePrice: Number.parseFloat(
+        packageOptions.find((pkg) => pkg.id === selectedPackage)?.price || "0"
+      )
+    };
 
     return (
-      <OrderReview onBack={() => setCurrentView("package-selection")} orderData={orderData} onAddToCart={onAddToCart} />
-    )
+      <OrderReview
+        onBack={() => setCurrentView("package-selection")}
+        orderData={orderData}
+        onAddToCart={onAddToCart}
+      />
+    );
   }
 
   return (
@@ -66,7 +80,7 @@ const BlueLightPackageSelection = ({ onBack, lensType, submissionMethod, prismCo
           <div className="relative">
             <img
               src="/images/michel-glasses.webp"
-              alt="Michel - Logical jump demo glasses"
+              alt="Michelle - Logical jump demo glasses"
               className="w-96 h-72 object-contain"
             />
           </div>
@@ -75,7 +89,7 @@ const BlueLightPackageSelection = ({ onBack, lensType, submissionMethod, prismCo
         <div className="p-8 bg-white border-t border-gray-200">
           <div className="flex justify-between items-center mb-2">
             <div>
-              <h3 className="text-lg font-medium text-gray-900">Michel - Logical jump demo</h3>
+              <h3 className="text-lg font-medium text-gray-900">Michelle - Logical jump demo</h3>
             </div>
             <div className="text-lg font-medium text-gray-900">CNY 39.00</div>
           </div>
@@ -185,7 +199,7 @@ const BlueLightPackageSelection = ({ onBack, lensType, submissionMethod, prismCo
         </div>
       </div>
     </div>
-  )
-}
+  );
+};
 
-export default BlueLightPackageSelection
+export default BlueLightPackageSelection;

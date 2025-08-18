@@ -9,7 +9,7 @@ const Cart = ({ onBack, onCheckout, cartItems = [] }) => {
   const defaultCartItems = [
     {
       id: 1,
-      name: "Michel - Logical jump demo",
+      name: "Michelle - Logical jump demo",
       basePrice: 39.0,
       image: "/images/michel-glasses.webp",
       prescription: {

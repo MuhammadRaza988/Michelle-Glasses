@@ -1,8 +1,8 @@
-"use client"
+"use client";
 
-import { useState } from "react"
-import { ArrowLeft, X } from "lucide-react"
-import TransitionsLensPackageSelection from "./TransitionsLensPackageSelection"
+import { useState } from "react";
+import { ArrowLeft, X } from "lucide-react";
+import TransitionsLensPackageSelection from "./TransitionsLensPackageSelection";
 
 const TransitionsPackageSelection = ({
   onBack,
@@ -10,10 +10,10 @@ const TransitionsPackageSelection = ({
   submissionMethod,
   prismCost = 0,
   prescriptionData,
-  onAddToCart,
+  onAddToCart
 }) => {
-  const [selectedPackage, setSelectedPackage] = useState("gray")
-  const [currentView, setCurrentView] = useState("package-selection")
+  const [selectedPackage, setSelectedPackage] = useState("gray");
+  const [currentView, setCurrentView] = useState("package-selection");
 
   const packageOptions = [
     {
@@ -27,7 +27,7 @@ const TransitionsPackageSelection = ({
           <div className="w-4 h-4 bg-gray-500 rounded-full"></div>
         </div>
       ),
-      badge: null,
+      badge: null
     },
     {
       id: "brown",
@@ -40,7 +40,7 @@ const TransitionsPackageSelection = ({
           <div className="w-4 h-4 bg-amber-700 rounded-full"></div>
         </div>
       ),
-      badge: null,
+      badge: null
     },
     {
       id: "amber",
@@ -53,19 +53,20 @@ const TransitionsPackageSelection = ({
           <div className="w-4 h-4 bg-amber-600 rounded-full"></div>
         </div>
       ),
-      badge: null,
-    },
-  ]
+      badge: null
+    }
+  ];
 
   const calculateTotal = () => {
-    const basePrice = 39.0
-    const selectedPackagePrice = packageOptions.find((pkg) => pkg.id === selectedPackage)?.price || "0"
-    const packagePrice = Number.parseFloat(selectedPackagePrice)
-    return (basePrice + prismCost + packagePrice).toFixed(2)
-  }
+    const basePrice = 39.0;
+    const selectedPackagePrice =
+      packageOptions.find((pkg) => pkg.id === selectedPackage)?.price || "0";
+    const packagePrice = Number.parseFloat(selectedPackagePrice);
+    return (basePrice + prismCost + packagePrice).toFixed(2);
+  };
 
   if (currentView === "lens-package-selection") {
-    const selectedOption = packageOptions.find((pkg) => pkg.id === selectedPackage)
+    const selectedOption = packageOptions.find((pkg) => pkg.id === selectedPackage);
     return (
       <TransitionsLensPackageSelection
         onBack={() => setCurrentView("package-selection")}
@@ -77,7 +78,7 @@ const TransitionsPackageSelection = ({
         transitionPrice={Number.parseFloat(selectedOption?.price || "0")}
         onAddToCart={onAddToCart}
       />
-    )
+    );
   }
 
   return (
@@ -88,7 +89,7 @@ const TransitionsPackageSelection = ({
           <div className="relative">
             <img
               src="/images/michel-glasses.webp"
-              alt="Michel - Logical jump demo glasses"
+              alt="Michelle - Logical jump demo glasses"
               className="w-96 h-72 object-contain"
             />
           </div>
@@ -97,7 +98,7 @@ const TransitionsPackageSelection = ({
         <div className="p-8 bg-white border-t border-gray-200">
           <div className="flex justify-between items-center mb-2">
             <div>
-              <h3 className="text-lg font-medium text-gray-900">Michel - Logical jump demo</h3>
+              <h3 className="text-lg font-medium text-gray-900">Michelle - Logical jump demo</h3>
             </div>
             <div className="text-lg font-medium text-gray-900">CNY 39.00</div>
           </div>
@@ -160,8 +161,8 @@ const TransitionsPackageSelection = ({
                   : "border-gray-200 bg-gray-50 hover:border-gray-300"
               }`}
               onClick={() => {
-                setSelectedPackage(option.id)
-                setCurrentView("lens-package-selection")
+                setSelectedPackage(option.id);
+                setCurrentView("lens-package-selection");
               }}
             >
               {/* Badge */}
@@ -181,7 +182,9 @@ const TransitionsPackageSelection = ({
                     <h3 className="text-base font-medium text-gray-900">{option.title}</h3>
                     <div className="text-right">
                       <span className="text-sm font-medium text-gray-900">CNY {option.price}</span>
-                      <div className="text-xs text-gray-500 line-through">CNY {option.originalPrice}</div>
+                      <div className="text-xs text-gray-500 line-through">
+                        CNY {option.originalPrice}
+                      </div>
                     </div>
                   </div>
                   <p className="text-sm text-gray-600 leading-relaxed">{option.description}</p>
@@ -209,7 +212,7 @@ const TransitionsPackageSelection = ({
         </div>
       </div>
     </div>
-  )
-}
+  );
+};
 
-export default TransitionsPackageSelection
+export default TransitionsPackageSelection;

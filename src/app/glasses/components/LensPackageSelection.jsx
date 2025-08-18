@@ -27,8 +27,12 @@ const LensPackageSelection = ({
       try {
         const res = await fetch("/api/lens-packages");
         let data = await res.json();
+        console.log(data);
         console.log("Fetched lens packages:", data);
-        data = data.filter((pkg) => pkg.lensSubtype.name === lensSubType);
+        data = data.filter(
+          (pkg) =>
+            pkg.lensSubtype.lensType.title === lensType && pkg.lensSubtype.name === lensSubType
+        );
         setPackages(data);
       } catch (err) {
         console.error("Failed to load lens packages", err);
@@ -42,7 +46,7 @@ const LensPackageSelection = ({
   const selectedPackage = packages.find((pkg) => pkg.id === selectedPackageId);
 
   const calculateTotal = () => {
-    const pkgPrice = selectedPackage?.price || 0;
+    const pkgPrice = parseFloat(selectedPackage?.price || 0);
     return (basePrice + prismCost + pkgPrice).toFixed(2);
   };
 
@@ -54,7 +58,7 @@ const LensPackageSelection = ({
           <div className="flex-1 flex items-center justify-center p-8">
             <img
               src="/images/michel-glasses.webp"
-              alt="Michel glasses demo"
+              alt="Michelle glasses demo"
               className="w-96 h-72 object-contain"
             />
           </div>
@@ -97,9 +101,9 @@ const LensPackageSelection = ({
 
     return (
       <OrderReview
-        onBack={() => setCurrentView("package-selection")}
         orderData={orderData}
         onAddToCart={onAddToCart}
+        onBack={() => setCurrentView("package-selection")}
       />
     );
   }
@@ -111,14 +115,14 @@ const LensPackageSelection = ({
         <div className="flex-1 flex items-center justify-center p-8">
           <img
             src="/images/michel-glasses.webp"
-            alt="Michel glasses demo"
+            alt="Michelle glasses demo"
             className="w-96 h-72 object-contain"
           />
         </div>
 
         {/* Order Summary */}
         <div className="p-8 bg-white border-t border-gray-200">
-          <h3 className="text-lg font-medium text-gray-900 mb-2">Michel - Demo</h3>
+          <h3 className="text-lg font-medium text-gray-900 mb-2">Michelle - Demo</h3>
           <div className="text-sm text-blue-600 mb-1">• {lensType}</div>
           <div className="text-sm text-blue-600 mb-1">• {submissionMethod}</div>
           {prismCost > 0 && (

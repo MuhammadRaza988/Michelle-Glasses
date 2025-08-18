@@ -1,15 +1,15 @@
-"use client"
+"use client";
 
-import { useState } from "react"
-import { ArrowLeft, X, Sun, Lightbulb } from "lucide-react"
-import LensPackageSelection from "./LensPackageSelection"
-import BlueLightPackageSelection from "./BlueLightPackageSelection"
-import TransitionsPackageSelection from "./TransitionsPackageSelection"
-import SunPackageSelection from "./SunPackageSelection"
+import { useState } from "react";
+import { ArrowLeft, X, Sun, Lightbulb } from "lucide-react";
+import LensPackageSelection from "./LensPackageSelection";
+import BlueLightPackageSelection from "./BlueLightPackageSelection";
+import TransitionsPackageSelection from "./TransitionsPackageSelection";
+import SunPackageSelection from "./SunPackageSelection";
 
 const EmailLater = ({ onBack, lensType, onAddToCart }) => {
-  const [currentView, setCurrentView] = useState("lens-selection")
-  const [selectedLensOption, setSelectedLensOption] = useState("blue-light")
+  const [currentView, setCurrentView] = useState("lens-selection");
+  const [selectedLensOption, setSelectedLensOption] = useState("blue-light");
 
   const lensOptions = [
     {
@@ -18,7 +18,7 @@ const EmailLater = ({ onBack, lensType, onAddToCart }) => {
       description: "Traditional, transparent lenses perfect for everyday use.",
       price: "FREE",
       icon: null,
-      badge: null,
+      badge: null
     },
     {
       id: "blue-light",
@@ -27,7 +27,7 @@ const EmailLater = ({ onBack, lensType, onAddToCart }) => {
         "Lenses that filter blue-violet light from sun and some digital screens to help preserve your visual comfort.",
       price: "FREE",
       icon: <Lightbulb className="w-5 h-5 text-blue-500" />,
-      badge: "Recommended to you",
+      badge: "Recommended to you"
     },
     {
       id: "transitions",
@@ -39,17 +39,18 @@ const EmailLater = ({ onBack, lensType, onAddToCart }) => {
           <div className="w-2 h-2 bg-white rounded-full"></div>
         </div>
       ),
-      badge: null,
+      badge: null
     },
     {
       id: "sun",
       title: "Sun",
-      description: "Add polarized lenses, tints, or coatings to turn regular frames into sunglasses.",
+      description:
+        "Add polarized lenses, tints, or coatings to turn regular frames into sunglasses.",
       price: "FREE",
       icon: <Sun className="w-5 h-5 text-gray-600" />,
-      badge: null,
-    },
-  ]
+      badge: null
+    }
+  ];
 
   if (currentView === "lens-package-selection") {
     return (
@@ -62,7 +63,7 @@ const EmailLater = ({ onBack, lensType, onAddToCart }) => {
         prescriptionData={null}
         onAddToCart={onAddToCart}
       />
-    )
+    );
   }
 
   if (currentView === "blue-light-package-selection") {
@@ -75,7 +76,7 @@ const EmailLater = ({ onBack, lensType, onAddToCart }) => {
         prescriptionData={null}
         onAddToCart={onAddToCart}
       />
-    )
+    );
   }
 
   if (currentView === "transitions-package-selection") {
@@ -88,7 +89,7 @@ const EmailLater = ({ onBack, lensType, onAddToCart }) => {
         prescriptionData={null}
         onAddToCart={onAddToCart}
       />
-    )
+    );
   }
 
   if (currentView === "sun-package-selection") {
@@ -101,7 +102,7 @@ const EmailLater = ({ onBack, lensType, onAddToCart }) => {
         prescriptionData={null}
         onAddToCart={onAddToCart}
       />
-    )
+    );
   }
 
   return (
@@ -112,7 +113,7 @@ const EmailLater = ({ onBack, lensType, onAddToCart }) => {
           <div className="relative">
             <img
               src="/images/michel-glasses.webp"
-              alt="Michel - Logical jump demo glasses"
+              alt="Michelle - Logical jump demo glasses"
               className="w-96 h-72 object-contain"
             />
           </div>
@@ -121,7 +122,7 @@ const EmailLater = ({ onBack, lensType, onAddToCart }) => {
         <div className="p-8 bg-white border-t border-gray-200">
           <div className="flex justify-between items-center mb-2">
             <div>
-              <h3 className="text-lg font-medium text-gray-900">Michel - Logical jump demo</h3>
+              <h3 className="text-lg font-medium text-gray-900">Michelle - Logical jump demo</h3>
             </div>
             <div className="text-lg font-medium text-gray-900">CNY 39.00</div>
           </div>
@@ -175,15 +176,15 @@ const EmailLater = ({ onBack, lensType, onAddToCart }) => {
                   : "border-gray-200 bg-gray-50 hover:border-gray-300"
               }`}
               onClick={() => {
-                setSelectedLensOption(option.id)
+                setSelectedLensOption(option.id);
                 if (option.id === "clear") {
-                  setCurrentView("lens-package-selection")
+                  setCurrentView("lens-package-selection");
                 } else if (option.id === "blue-light") {
-                  setCurrentView("blue-light-package-selection")
+                  setCurrentView("blue-light-package-selection");
                 } else if (option.id === "transitions") {
-                  setCurrentView("transitions-package-selection")
+                  setCurrentView("transitions-package-selection");
                 } else if (option.id === "sun") {
-                  setCurrentView("sun-package-selection")
+                  setCurrentView("sun-package-selection");
                 }
               }}
             >
@@ -199,10 +200,14 @@ const EmailLater = ({ onBack, lensType, onAddToCart }) => {
                 <div className="flex-shrink-0 mt-1">
                   <div
                     className={`w-5 h-5 rounded-full border-2 flex items-center justify-center ${
-                      selectedLensOption === option.id ? "border-blue-500 bg-blue-500" : "border-gray-300 bg-white"
+                      selectedLensOption === option.id
+                        ? "border-blue-500 bg-blue-500"
+                        : "border-gray-300 bg-white"
                     }`}
                   >
-                    {selectedLensOption === option.id && <div className="w-2 h-2 bg-white rounded-full"></div>}
+                    {selectedLensOption === option.id && (
+                      <div className="w-2 h-2 bg-white rounded-full"></div>
+                    )}
                   </div>
                 </div>
 
@@ -213,7 +218,9 @@ const EmailLater = ({ onBack, lensType, onAddToCart }) => {
                 <div className="flex-1">
                   <div className="flex items-center justify-between mb-1">
                     <h3 className="text-base font-medium text-gray-900">{option.title}</h3>
-                    {option.price && <span className="text-sm font-medium text-gray-900">{option.price}</span>}
+                    {option.price && (
+                      <span className="text-sm font-medium text-gray-900">{option.price}</span>
+                    )}
                   </div>
                   <p className="text-sm text-gray-600 leading-relaxed">{option.description}</p>
                 </div>
@@ -240,7 +247,7 @@ const EmailLater = ({ onBack, lensType, onAddToCart }) => {
         </div>
       </div>
     </div>
-  )
-}
+  );
+};
 
-export default EmailLater
+export default EmailLater;

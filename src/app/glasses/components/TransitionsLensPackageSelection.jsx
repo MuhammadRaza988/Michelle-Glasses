@@ -1,8 +1,8 @@
-"use client"
+"use client";
 
-import { useState } from "react"
-import { ArrowLeft, X } from "lucide-react"
-import OrderReview from "./OrderReview"
+import { useState } from "react";
+import { ArrowLeft, X } from "lucide-react";
+import OrderReview from "./OrderReview";
 
 const TransitionsLensPackageSelection = ({
   onBack,
@@ -12,10 +12,10 @@ const TransitionsLensPackageSelection = ({
   prescriptionData,
   selectedTransitionType,
   transitionPrice,
-  onAddToCart,
+  onAddToCart
 }) => {
-  const [selectedPackage, setSelectedPackage] = useState("most-popular")
-  const [currentView, setCurrentView] = useState("package-selection")
+  const [selectedPackage, setSelectedPackage] = useState("most-popular");
+  const [currentView, setCurrentView] = useState("package-selection");
 
   const packageOptions = [
     {
@@ -28,19 +28,20 @@ const TransitionsLensPackageSelection = ({
           <div className="w-4 h-4 bg-gray-300 rounded-full"></div>
         </div>
       ),
-      badge: null,
+      badge: null
     },
     {
       id: "most-popular",
       title: "Most Popular Lenses",
-      description: "Quality 1.59 index lenses with UV protective, anti-scratch, anti-reflective coatings.",
+      description:
+        "Quality 1.59 index lenses with UV protective, anti-scratch, anti-reflective coatings.",
       price: "19.95",
       icon: (
         <div className="w-8 h-8 border-2 border-blue-500 rounded-full flex items-center justify-center">
           <div className="w-4 h-4 bg-blue-500 rounded-full"></div>
         </div>
       ),
-      badge: "Recommended to you",
+      badge: "Recommended to you"
     },
     {
       id: "advanced",
@@ -54,29 +55,30 @@ const TransitionsLensPackageSelection = ({
           <div className="w-4 h-4 bg-purple-500 rounded-full"></div>
         </div>
       ),
-      badge: null,
-    },
-  ]
+      badge: null
+    }
+  ];
 
   const calculateTotal = () => {
-    const basePrice = 39.0
-    const selectedPackagePrice = packageOptions.find((pkg) => pkg.id === selectedPackage)?.price || "0"
-    const packagePrice = Number.parseFloat(selectedPackagePrice)
-    return (basePrice + prismCost + transitionPrice + packagePrice).toFixed(2)
-  }
+    const basePrice = 39.0;
+    const selectedPackagePrice =
+      packageOptions.find((pkg) => pkg.id === selectedPackage)?.price || "0";
+    const packagePrice = Number.parseFloat(selectedPackagePrice);
+    return (basePrice + prismCost + transitionPrice + packagePrice).toFixed(2);
+  };
 
   const getTransitionDisplayName = () => {
     switch (selectedTransitionType) {
       case "gray":
-        return "Transitions - Gray outdoors & clear indoors"
+        return "Transitions - Gray outdoors & clear indoors";
       case "brown":
-        return "Transitions - Brown outdoors & clear indoors"
+        return "Transitions - Brown outdoors & clear indoors";
       case "amber":
-        return "Transitions - Amber outdoors & clear indoors"
+        return "Transitions - Amber outdoors & clear indoors";
       default:
-        return "Transitions"
+        return "Transitions";
     }
-  }
+  };
 
   if (currentView === "order-review") {
     const orderData = {
@@ -86,14 +88,20 @@ const TransitionsLensPackageSelection = ({
       prismCost,
       selectedLensOption: "transitions",
       selectedPackage,
-      packagePrice: Number.parseFloat(packageOptions.find((pkg) => pkg.id === selectedPackage)?.price || "0"),
+      packagePrice: Number.parseFloat(
+        packageOptions.find((pkg) => pkg.id === selectedPackage)?.price || "0"
+      ),
       transitionType: selectedTransitionType,
-      transitionPrice,
-    }
+      transitionPrice
+    };
 
     return (
-      <OrderReview onBack={() => setCurrentView("package-selection")} orderData={orderData} onAddToCart={onAddToCart} />
-    )
+      <OrderReview
+        onBack={() => setCurrentView("package-selection")}
+        orderData={orderData}
+        onAddToCart={onAddToCart}
+      />
+    );
   }
 
   return (
@@ -104,7 +112,7 @@ const TransitionsLensPackageSelection = ({
           <div className="relative">
             <img
               src="/images/michel-glasses.webp"
-              alt="Michel - Logical jump demo glasses"
+              alt="Michelle - Logical jump demo glasses"
               className="w-96 h-72 object-contain"
             />
           </div>
@@ -113,7 +121,7 @@ const TransitionsLensPackageSelection = ({
         <div className="p-8 bg-white border-t border-gray-200">
           <div className="flex justify-between items-center mb-2">
             <div>
-              <h3 className="text-lg font-medium text-gray-900">Michel - Logical jump demo</h3>
+              <h3 className="text-lg font-medium text-gray-900">Michelle - Logical jump demo</h3>
             </div>
             <div className="text-lg font-medium text-gray-900">CNY 39.00</div>
           </div>
@@ -136,7 +144,11 @@ const TransitionsLensPackageSelection = ({
           </div>
           <div className="mb-4 text-sm text-gray-600">
             太阳下是
-            {selectedTransitionType === "gray" ? "灰色的" : selectedTransitionType === "brown" ? "棕色的" : "Amber"}
+            {selectedTransitionType === "gray"
+              ? "灰色的"
+              : selectedTransitionType === "brown"
+              ? "棕色的"
+              : "Amber"}
           </div>
 
           <div className="flex justify-between items-center pt-4 border-t border-gray-200">
@@ -200,7 +212,9 @@ const TransitionsLensPackageSelection = ({
                     <div className="text-right">
                       <span className="text-sm font-medium text-gray-900">CNY {option.price}</span>
                       {option.originalPrice && (
-                        <div className="text-xs text-gray-500 line-through">CNY {option.originalPrice}</div>
+                        <div className="text-xs text-gray-500 line-through">
+                          CNY {option.originalPrice}
+                        </div>
                       )}
                     </div>
                   </div>
@@ -232,7 +246,7 @@ const TransitionsLensPackageSelection = ({
         </div>
       </div>
     </div>
-  )
-}
+  );
+};
 
-export default TransitionsLensPackageSelection
+export default TransitionsLensPackageSelection;

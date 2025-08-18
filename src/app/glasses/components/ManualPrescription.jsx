@@ -8,30 +8,31 @@ import LensTypeSelection from "./LensTypeSelection";
 const ManualPrescription = ({ onBack, lensType, onAddToCart }) => {
   const [formData, setFormData] = useState({
     odSph: "0.00",
-    odCyl: "0.00",
-    odAxis: "AXIS",
     osSph: "0.00",
+    odCyl: "0.00",
     osCyl: "0.00",
-    osAxis: "AXIS",
     pdSph: "20.5",
     pdCyl: "20.5",
-    twoPdNumbers: true,
+    odAxis: "AXIS",
+    osAxis: "AXIS",
     addPrism: true,
+    twoPdNumbers: true,
     odVertical: "5.00",
-    odVerticalBase: "Up",
     osVertical: "5.00",
-    osVerticalBase: "Down",
     odHorizontal: "4.00",
-    odHorizontalBase: "In",
     osHorizontal: "4.00",
+    odVerticalBase: "Up",
+    osVerticalBase: "Down",
+    odHorizontalBase: "In",
     osHorizontalBase: "Out"
   });
 
   const [currentView, setCurrentView] = useState("prescription-form");
+
   const [priceBreakdown, setPriceBreakdown] = useState({
-    basePrice: 39.0,
-    prescriptionCost: 0,
-    totalCost: 39.0,
+    prescriptionCost: 20,
+    basePrice: 60.0,
+    totalCost: 40.0,
     details: {}
   });
 
@@ -152,7 +153,7 @@ const ManualPrescription = ({ onBack, lensType, onAddToCart }) => {
           <div className="relative">
             <img
               src="/images/michel-glasses.webp"
-              alt="Michel - Logical jump demo glasses"
+              alt="Michelle - Logical jump demo glasses"
               className="w-96 h-72 object-contain"
             />
           </div>
@@ -161,7 +162,7 @@ const ManualPrescription = ({ onBack, lensType, onAddToCart }) => {
         <div className="p-8 bg-white border-t border-gray-200">
           <div className="flex justify-between items-center mb-2">
             <div>
-              <h3 className="text-lg font-medium text-gray-900">Michel - Logical jump demo</h3>
+              <h3 className="text-lg font-medium text-gray-900">Michelle - Logical jump demo</h3>
             </div>
             <div className="text-lg font-medium text-gray-900">
               CNY {priceBreakdown.basePrice.toFixed(2)}

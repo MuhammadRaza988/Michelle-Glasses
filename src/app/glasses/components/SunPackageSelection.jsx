@@ -1,19 +1,26 @@
-"use client"
+"use client";
 
-import { useState } from "react"
-import { ArrowLeft, X } from "lucide-react"
-import OrderReview from "./OrderReview"
-import LensPackageSelection from "./LensPackageSelection"
+import { useState } from "react";
+import { ArrowLeft, X } from "lucide-react";
+import OrderReview from "./OrderReview";
+import LensPackageSelection from "./LensPackageSelection";
 
-const SunPackageSelection = ({ onBack, lensType, submissionMethod, prismCost = 0, prescriptionData, onAddToCart }) => {
-  const [selectedPackage, setSelectedPackage] = useState("polarized")
-  const [selectedColor, setSelectedColor] = useState("")
-  const [currentView, setCurrentView] = useState("package-selection")
+const SunPackageSelection = ({
+  onBack,
+  lensType,
+  submissionMethod,
+  prismCost = 0,
+  prescriptionData,
+  onAddToCart
+}) => {
+  const [selectedPackage, setSelectedPackage] = useState("polarized");
+  const [selectedColor, setSelectedColor] = useState("");
+  const [currentView, setCurrentView] = useState("package-selection");
 
   // Add: Navigation to lens package selection
   const navigateToLensPackage = () => {
-    setCurrentView("lens-package-selection")
-  }
+    setCurrentView("lens-package-selection");
+  };
 
   const packageOptions = [
     {
@@ -25,8 +32,8 @@ const SunPackageSelection = ({ onBack, lensType, submissionMethod, prismCost = 0
       colors: [
         { id: "basic-gray", color: "bg-gray-600", name: "Gray" },
         { id: "basic-brown1", color: "bg-amber-800", name: "Brown" },
-        { id: "basic-brown2", color: "bg-amber-900", name: "Dark Brown" },
-      ],
+        { id: "basic-brown2", color: "bg-amber-900", name: "Dark Brown" }
+      ]
     },
     {
       id: "polarized",
@@ -38,8 +45,8 @@ const SunPackageSelection = ({ onBack, lensType, submissionMethod, prismCost = 0
       colors: [
         { id: "polarized-gray", color: "bg-gray-800", name: "Dark Gray" },
         { id: "polarized-brown1", color: "bg-amber-800", name: "Brown" },
-        { id: "polarized-brown2", color: "bg-amber-900", name: "Dark Brown" },
-      ],
+        { id: "polarized-brown2", color: "bg-amber-900", name: "Dark Brown" }
+      ]
     },
     {
       id: "mirrored",
@@ -52,8 +59,8 @@ const SunPackageSelection = ({ onBack, lensType, submissionMethod, prismCost = 0
         { id: "mirrored-orange", color: "bg-orange-500", name: "Orange" },
         { id: "mirrored-blue", color: "bg-blue-500", name: "Blue" },
         { id: "mirrored-pink", color: "bg-pink-400", name: "Pink" },
-        { id: "mirrored-teal", color: "bg-teal-500", name: "Teal" },
-      ],
+        { id: "mirrored-teal", color: "bg-teal-500", name: "Teal" }
+      ]
     },
     {
       id: "gradient",
@@ -63,21 +70,42 @@ const SunPackageSelection = ({ onBack, lensType, submissionMethod, prismCost = 0
       price: "9.95",
       badge: null,
       colors: [
-        { id: "gradient-gray", color: "bg-gradient-to-b from-gray-700 to-gray-300", name: "Gray Gradient" },
-        { id: "gradient-brown", color: "bg-gradient-to-b from-amber-800 to-amber-300", name: "Brown Gradient" },
-        { id: "gradient-green", color: "bg-gradient-to-b from-green-700 to-green-300", name: "Green Gradient" },
-        { id: "gradient-pink", color: "bg-gradient-to-b from-pink-600 to-pink-300", name: "Pink Gradient" },
-        { id: "gradient-blue", color: "bg-gradient-to-b from-blue-700 to-blue-300", name: "Blue Gradient" },
-      ],
-    },
-  ]
+        {
+          id: "gradient-gray",
+          color: "bg-gradient-to-b from-gray-700 to-gray-300",
+          name: "Gray Gradient"
+        },
+        {
+          id: "gradient-brown",
+          color: "bg-gradient-to-b from-amber-800 to-amber-300",
+          name: "Brown Gradient"
+        },
+        {
+          id: "gradient-green",
+          color: "bg-gradient-to-b from-green-700 to-green-300",
+          name: "Green Gradient"
+        },
+        {
+          id: "gradient-pink",
+          color: "bg-gradient-to-b from-pink-600 to-pink-300",
+          name: "Pink Gradient"
+        },
+        {
+          id: "gradient-blue",
+          color: "bg-gradient-to-b from-blue-700 to-blue-300",
+          name: "Blue Gradient"
+        }
+      ]
+    }
+  ];
 
   const calculateTotal = () => {
-    const basePrice = 39.0
-    const selectedPackagePrice = packageOptions.find((pkg) => pkg.id === selectedPackage)?.price || "0"
-    const packagePrice = Number.parseFloat(selectedPackagePrice)
-    return (basePrice + prismCost + packagePrice).toFixed(2)
-  }
+    const basePrice = 39.0;
+    const selectedPackagePrice =
+      packageOptions.find((pkg) => pkg.id === selectedPackage)?.price || "0";
+    const packagePrice = Number.parseFloat(selectedPackagePrice);
+    return (basePrice + prismCost + packagePrice).toFixed(2);
+  };
 
   if (currentView === "lens-package-selection") {
     // Render LensPackageSelection screen
@@ -91,7 +119,7 @@ const SunPackageSelection = ({ onBack, lensType, submissionMethod, prismCost = 0
         prescriptionData={prescriptionData}
         onAddToCart={onAddToCart}
       />
-    )
+    );
   }
 
   if (currentView === "order-review") {
@@ -102,15 +130,21 @@ const SunPackageSelection = ({ onBack, lensType, submissionMethod, prismCost = 0
       prismCost,
       selectedLensOption: "sun",
       selectedPackage,
-      packagePrice: Number.parseFloat(packageOptions.find((pkg) => pkg.id === selectedPackage)?.price || "0"),
-    }
+      packagePrice: Number.parseFloat(
+        packageOptions.find((pkg) => pkg.id === selectedPackage)?.price || "0"
+      )
+    };
 
     return (
-      <OrderReview onBack={() => setCurrentView("package-selection")} orderData={orderData} onAddToCart={onAddToCart} />
-    )
+      <OrderReview
+        onBack={() => setCurrentView("package-selection")}
+        orderData={orderData}
+        onAddToCart={onAddToCart}
+      />
+    );
   }
 
-  const selectedPackageData = packageOptions.find((pkg) => pkg.id === selectedPackage)
+  const selectedPackageData = packageOptions.find((pkg) => pkg.id === selectedPackage);
 
   return (
     <div className="min-h-screen bg-white flex">
@@ -120,7 +154,7 @@ const SunPackageSelection = ({ onBack, lensType, submissionMethod, prismCost = 0
           <div className="relative">
             <img
               src="/images/michel-glasses.webp"
-              alt="Michel - Logical jump demo glasses"
+              alt="Michelle - Logical jump demo glasses"
               className="w-96 h-72 object-contain"
             />
           </div>
@@ -129,7 +163,7 @@ const SunPackageSelection = ({ onBack, lensType, submissionMethod, prismCost = 0
         <div className="p-8 bg-white border-t border-gray-200">
           <div className="flex justify-between items-center mb-2">
             <div>
-              <h3 className="text-lg font-medium text-gray-900">Michel - Logical jump demo</h3>
+              <h3 className="text-lg font-medium text-gray-900">Michelle - Logical jump demo</h3>
             </div>
             <div className="text-lg font-medium text-gray-900">CNY 39.00</div>
           </div>
@@ -193,8 +227,8 @@ const SunPackageSelection = ({ onBack, lensType, submissionMethod, prismCost = 0
                   : "border-gray-200 bg-gray-50 hover:border-gray-300"
               }`}
               onClick={() => {
-                setSelectedPackage(option.id)
-                navigateToLensPackage() // Navigate to lens package selection on click
+                setSelectedPackage(option.id);
+                navigateToLensPackage(); // Navigate to lens package selection on click
               }}
             >
               {/* Badge */}
@@ -220,8 +254,8 @@ const SunPackageSelection = ({ onBack, lensType, submissionMethod, prismCost = 0
                     <button
                       key={color.id}
                       onClick={(e) => {
-                        e.stopPropagation()
-                        setSelectedColor(color.id)
+                        e.stopPropagation();
+                        setSelectedColor(color.id);
                       }}
                       className={`w-8 h-8 rounded-full border-2 transition-all duration-200 ${
                         selectedColor === color.id
@@ -258,7 +292,7 @@ const SunPackageSelection = ({ onBack, lensType, submissionMethod, prismCost = 0
         </div>
       </div>
     </div>
-  )
-}
+  );
+};
 
-export default SunPackageSelection
+export default SunPackageSelection;

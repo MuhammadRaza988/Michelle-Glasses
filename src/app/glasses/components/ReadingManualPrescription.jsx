@@ -1,29 +1,29 @@
-"use client"
+"use client";
 
-import { useState } from "react"
-import { ArrowLeft, X } from "lucide-react"
-import LensTypeSelection from "./LensTypeSelection"
+import { useState } from "react";
+import { ArrowLeft, X } from "lucide-react";
+import LensTypeSelection from "./LensTypeSelection";
 
 const ReadingManualPrescription = ({ onBack, lensType, onAddToCart }) => {
-  const [selectedMagnification, setSelectedMagnification] = useState("+0.25")
-  const [currentView, setCurrentView] = useState("magnification-selection")
+  const [selectedMagnification, setSelectedMagnification] = useState("+0.25");
+  const [currentView, setCurrentView] = useState("magnification-selection");
 
   // Generate magnification options from +0.25 to +6.00 with 0.25 increments
   const generateMagnificationOptions = () => {
-    const options = []
+    const options = [];
     for (let i = 0.25; i <= 6.0; i += 0.25) {
-      const value = `+${i.toFixed(2)}`
-      options.push(value)
+      const value = `+${i.toFixed(2)}`;
+      options.push(value);
     }
-    return options
-  }
+    return options;
+  };
 
-  const magnificationOptions = generateMagnificationOptions()
+  const magnificationOptions = generateMagnificationOptions();
 
   // Group options into rows of 6
-  const groupedOptions = []
+  const groupedOptions = [];
   for (let i = 0; i < magnificationOptions.length; i += 6) {
-    groupedOptions.push(magnificationOptions.slice(i, i + 6))
+    groupedOptions.push(magnificationOptions.slice(i, i + 6));
   }
 
   if (currentView === "lens-type-selection") {
@@ -34,7 +34,7 @@ const ReadingManualPrescription = ({ onBack, lensType, onAddToCart }) => {
         submissionMethod="Manually"
         onAddToCart={onAddToCart}
       />
-    )
+    );
   }
 
   return (
@@ -45,7 +45,7 @@ const ReadingManualPrescription = ({ onBack, lensType, onAddToCart }) => {
           <div className="relative">
             <img
               src="/images/michel-glasses.webp"
-              alt="Michel - Logical jump demo glasses"
+              alt="Michelle - Logical jump demo glasses"
               className="w-96 h-72 object-contain"
             />
           </div>
@@ -54,7 +54,7 @@ const ReadingManualPrescription = ({ onBack, lensType, onAddToCart }) => {
         <div className="p-8 bg-white border-t border-gray-200">
           <div className="flex justify-between items-center mb-2">
             <div>
-              <h3 className="text-lg font-medium text-gray-900">Michel - Logical jump demo</h3>
+              <h3 className="text-lg font-medium text-gray-900">Michelle - Logical jump demo</h3>
             </div>
             <div className="text-lg font-medium text-gray-900">CNY 39.00</div>
           </div>
@@ -141,7 +141,7 @@ const ReadingManualPrescription = ({ onBack, lensType, onAddToCart }) => {
         </div>
       </div>
     </div>
-  )
-}
+  );
+};
 
-export default ReadingManualPrescription
+export default ReadingManualPrescription;

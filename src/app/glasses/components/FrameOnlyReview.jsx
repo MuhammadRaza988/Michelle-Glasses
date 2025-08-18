@@ -1,6 +1,6 @@
-"use client"
+"use client";
 
-import { ArrowLeft, X } from "lucide-react"
+import { ArrowLeft, X } from "lucide-react";
 
 const FrameOnlyReview = ({ onBack, onAddToCart }) => {
   return (
@@ -33,7 +33,7 @@ const FrameOnlyReview = ({ onBack, onAddToCart }) => {
         <div className="mb-8">
           <img
             src="/images/michel-glasses.webp"
-            alt="Michel - Logical jump demo glasses"
+            alt="Michelle - Logical jump demo glasses"
             className="w-80 h-60 object-contain"
           />
         </div>
@@ -41,7 +41,7 @@ const FrameOnlyReview = ({ onBack, onAddToCart }) => {
         {/* Product Details */}
         <div className="w-full max-w-md space-y-4">
           <div className="flex justify-between items-center">
-            <span className="text-lg font-medium text-gray-900">Michel - Logical jump demo</span>
+            <span className="text-lg font-medium text-gray-900">Michelle - Logical jump demo</span>
             <span className="text-lg font-medium text-gray-900">CNY 39.00</span>
           </div>
 
@@ -76,7 +76,7 @@ const FrameOnlyReview = ({ onBack, onAddToCart }) => {
         </button>
       </div>
     </div>
-  )
-}
+  );
+};
 
-export default FrameOnlyReview
+export default FrameOnlyReview;

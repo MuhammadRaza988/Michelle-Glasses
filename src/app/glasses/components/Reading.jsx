@@ -1,32 +1,32 @@
-"use client"
+"use client";
 
-import { useState } from "react"
-import { ArrowLeft, X } from "lucide-react"
-import FileUpload from "./FileUpload"
-import EmailLater from "./EmailLater"
-import ReadingManualPrescription from "./ReadingManualPrescription"
+import { useState } from "react";
+import { ArrowLeft, X } from "lucide-react";
+import FileUpload from "./FileUpload";
+import EmailLater from "./EmailLater";
+import ReadingManualPrescription from "./ReadingManualPrescription";
 
 const Reading = ({ onBack, lensType, onAddToCart }) => {
-  const [selectedMethod, setSelectedMethod] = useState("manually")
-  const [currentView, setCurrentView] = useState("submission-methods")
+  const [selectedMethod, setSelectedMethod] = useState("manually");
+  const [currentView, setCurrentView] = useState("submission-methods");
 
   const submissionMethods = [
     {
       id: "manually",
       title: "Manually",
-      description: "Enter your prescription details manually",
+      description: "Enter your prescription details manually"
     },
     {
       id: "upload",
       title: "Upload a file",
-      description: "Upload your prescription document",
+      description: "Upload your prescription document"
     },
     {
       id: "email",
       title: "Email later",
-      description: "Send prescription details via email",
-    },
-  ]
+      description: "Send prescription details via email"
+    }
+  ];
 
   if (currentView === "manual-prescription") {
     return (
@@ -35,15 +35,23 @@ const Reading = ({ onBack, lensType, onAddToCart }) => {
         lensType={lensType}
         onAddToCart={onAddToCart}
       />
-    )
+    );
   } else if (currentView === "file-upload") {
     return (
-      <FileUpload onBack={() => setCurrentView("submission-methods")} lensType={lensType} onAddToCart={onAddToCart} />
-    )
+      <FileUpload
+        onBack={() => setCurrentView("submission-methods")}
+        lensType={lensType}
+        onAddToCart={onAddToCart}
+      />
+    );
   } else if (currentView === "email-later") {
     return (
-      <EmailLater onBack={() => setCurrentView("submission-methods")} lensType={lensType} onAddToCart={onAddToCart} />
-    )
+      <EmailLater
+        onBack={() => setCurrentView("submission-methods")}
+        lensType={lensType}
+        onAddToCart={onAddToCart}
+      />
+    );
   }
 
   return (
@@ -54,7 +62,7 @@ const Reading = ({ onBack, lensType, onAddToCart }) => {
           <div className="relative">
             <img
               src="/images/michel-glasses.webp"
-              alt="Michel - Logical jump demo glasses"
+              alt="Michelle - Logical jump demo glasses"
               className="w-96 h-72 object-contain"
             />
           </div>
@@ -63,7 +71,7 @@ const Reading = ({ onBack, lensType, onAddToCart }) => {
         <div className="p-8 bg-white border-t border-gray-200">
           <div className="flex justify-between items-center mb-2">
             <div>
-              <h3 className="text-lg font-medium text-gray-900">Michel - Logical jump demo</h3>
+              <h3 className="text-lg font-medium text-gray-900">Michelle - Logical jump demo</h3>
             </div>
             <div className="text-lg font-medium text-gray-900">CNY 39.00</div>
           </div>
@@ -114,13 +122,13 @@ const Reading = ({ onBack, lensType, onAddToCart }) => {
                   : "border-gray-200 bg-gray-50 hover:border-gray-300"
               }`}
               onClick={() => {
-                setSelectedMethod(method.id)
+                setSelectedMethod(method.id);
                 if (method.id === "manually") {
-                  setCurrentView("manual-prescription")
+                  setCurrentView("manual-prescription");
                 } else if (method.id === "upload") {
-                  setCurrentView("file-upload")
+                  setCurrentView("file-upload");
                 } else if (method.id === "email") {
-                  setCurrentView("email-later")
+                  setCurrentView("email-later");
                 }
               }}
             >
@@ -143,7 +151,7 @@ const Reading = ({ onBack, lensType, onAddToCart }) => {
         </div>
       </div>
     </div>
-  )
-}
+  );
+};
 
-export default Reading
+export default Reading;

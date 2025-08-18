@@ -1,23 +1,22 @@
-import React, { useState } from 'react'
-import { ArrowLeft, X, RefreshCw } from "lucide-react"
-import LensTypeSelection from "./LensTypeSelection"
+import React, { useState } from "react";
+import { ArrowLeft, X, RefreshCw } from "lucide-react";
+import LensTypeSelection from "./LensTypeSelection";
 
-const BifocalManualPrescription = ({ 
-  onBack, 
-  lensType, 
+const BifocalManualPrescription = ({
+  onBack,
+  lensType,
   lensTypeId,
-  onAddToCart, 
-  prescriptionData, 
-  onPrescriptionChange, 
+  onAddToCart,
+  prescriptionData,
+  onPrescriptionChange,
   priceBreakdown,
-  loading 
+  loading
 }) => {
-
-  const [currentView, setCurrentView] = useState("prescription-form")
+  const [currentView, setCurrentView] = useState("prescription-form");
 
   const getPrismCost = () => {
-    return priceBreakdown?.prismCost || 0
-  }
+    return priceBreakdown?.prismCost || 0;
+  };
 
   if (currentView === "lens-type-selection") {
     return (
@@ -29,62 +28,70 @@ const BifocalManualPrescription = ({
         prescriptionData={prescriptionData}
         onAddToCart={onAddToCart}
       />
-    )
+    );
   }
 
   // Generate SPH options from -20 to +20 in 0.25 increments
   const generateSphOptions = () => {
-    const options = []
+    const options = [];
     for (let i = -2000; i <= 2000; i += 25) {
-      const value = (i / 100).toFixed(2)
+      const value = (i / 100).toFixed(2);
       options.push(
         <option key={value} value={value}>
           {value > 0 ? `+${value}` : value}
         </option>
-      )
+      );
     }
-    return options
-  }
+    return options;
+  };
 
   // Generate CYL options from 0 to -6 in 0.25 increments
   const generateCylOptions = () => {
-    const options = [<option key="" value="">0.00</option>]
+    const options = [
+      <option key="" value="">
+        0.00
+      </option>
+    ];
     for (let i = -25; i >= -600; i -= 25) {
-      const value = (i / 100).toFixed(2)
+      const value = (i / 100).toFixed(2);
       options.push(
         <option key={value} value={value}>
           {value}
         </option>
-      )
+      );
     }
-    return options
-  }
+    return options;
+  };
 
   // Generate AXIS options from 0 to 180
   const generateAxisOptions = () => {
-    const options = [<option key="" value="">AXIS</option>]
+    const options = [
+      <option key="" value="">
+        AXIS
+      </option>
+    ];
     for (let i = 0; i <= 180; i++) {
       options.push(
         <option key={i} value={i}>
           {i}
         </option>
-      )
+      );
     }
-    return options
-  }
+    return options;
+  };
 
   // Generate PD options
   const generatePdOptions = () => {
-    const options = []
+    const options = [];
     for (let i = 20; i <= 80; i++) {
       options.push(
         <option key={i} value={i}>
           +{i}
         </option>
-      )
+      );
     }
-    return options
-  }
+    return options;
+  };
 
   const handleAddToCart = () => {
     const orderData = {
@@ -93,9 +100,9 @@ const BifocalManualPrescription = ({
       prescription: prescriptionData,
       pricing: priceBreakdown,
       totalAmount: priceBreakdown.totalCost
-    }
-    onAddToCart(orderData)
-  }
+    };
+    onAddToCart(orderData);
+  };
 
   return (
     <div className="min-h-screen bg-white flex">
@@ -105,7 +112,7 @@ const BifocalManualPrescription = ({
           <div className="relative">
             <img
               src="/images/michel-glasses.webp"
-              alt="Michel - Logical jump demo glasses"
+              alt="Michelle - Logical jump demo glasses"
               className="w-96 h-72 object-contain"
             />
           </div>
@@ -114,9 +121,11 @@ const BifocalManualPrescription = ({
         <div className="p-8 bg-white border-t border-gray-200">
           <div className="flex justify-between items-center mb-2">
             <div>
-              <h3 className="text-lg font-medium text-gray-900">Michel - Logical jump demo</h3>
+              <h3 className="text-lg font-medium text-gray-900">Michelle - Logical jump demo</h3>
             </div>
-            <div className="text-lg font-medium text-gray-900">CNY {priceBreakdown?.basePrice?.toFixed?.(2) ?? "39.00"}</div>
+            <div className="text-lg font-medium text-gray-900">
+              CNY {priceBreakdown?.basePrice?.toFixed?.(2) ?? "39.00"}
+            </div>
           </div>
 
           <div className="mb-4">
@@ -130,20 +139,23 @@ const BifocalManualPrescription = ({
                 Prescription adjustments:
                 {loading && <RefreshCw className="w-3 h-3 animate-spin" />}
               </div>
-              {Object.entries(priceBreakdown.details).map(([key, value]) => (
-                value > 0 && (
-                  <div key={key} className="flex justify-between">
-                    <span>{key}:</span>
-                    <span>+CNY {value.toFixed(2)}</span>
-                  </div>
-                )
-              ))}
+              {Object.entries(priceBreakdown.details).map(
+                ([key, value]) =>
+                  value > 0 && (
+                    <div key={key} className="flex justify-between">
+                      <span>{key}:</span>
+                      <span>+CNY {value.toFixed(2)}</span>
+                    </div>
+                  )
+              )}
             </div>
           )}
 
           <div className="flex justify-between items-center pt-4 border-t border-gray-200">
             <span className="text-lg font-semibold text-gray-900">Grand total</span>
-             <span className="text-lg font-semibold text-gray-900">CNY {priceBreakdown?.totalCost?.toFixed?.(2) ?? "39.00"}</span>
+            <span className="text-lg font-semibold text-gray-900">
+              CNY {priceBreakdown?.totalCost?.toFixed?.(2) ?? "39.00"}
+            </span>
           </div>
         </div>
       </div>
@@ -215,7 +227,7 @@ const BifocalManualPrescription = ({
                 <select
                   className="w-full p-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-purple-500 focus:border-transparent"
                   value={prescriptionData.odSph}
-                  onChange={(e) => onPrescriptionChange('odSph', e.target.value)}
+                  onChange={(e) => onPrescriptionChange("odSph", e.target.value)}
                 >
                   <option value="">0.00</option>
                   {generateSphOptions()}
@@ -225,7 +237,7 @@ const BifocalManualPrescription = ({
                 <select
                   className="w-full p-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-purple-500 focus:border-transparent"
                   value={prescriptionData.odCyl}
-                  onChange={(e) => onPrescriptionChange('odCyl', e.target.value)}
+                  onChange={(e) => onPrescriptionChange("odCyl", e.target.value)}
                 >
                   {generateCylOptions()}
                 </select>
@@ -234,7 +246,7 @@ const BifocalManualPrescription = ({
                 <select
                   className="w-full p-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-purple-500 focus:border-transparent"
                   value={prescriptionData.odAxis}
-                  onChange={(e) => onPrescriptionChange('odAxis', e.target.value)}
+                  onChange={(e) => onPrescriptionChange("odAxis", e.target.value)}
                 >
                   {generateAxisOptions()}
                 </select>
@@ -250,7 +262,7 @@ const BifocalManualPrescription = ({
                 <select
                   className="w-full p-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-purple-500 focus:border-transparent"
                   value={prescriptionData.osSph}
-                  onChange={(e) => onPrescriptionChange('osSph', e.target.value)}
+                  onChange={(e) => onPrescriptionChange("osSph", e.target.value)}
                 >
                   <option value="">0.00</option>
                   {generateSphOptions()}
@@ -260,7 +272,7 @@ const BifocalManualPrescription = ({
                 <select
                   className="w-full p-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-purple-500 focus:border-transparent"
                   value={prescriptionData.osCyl}
-                  onChange={(e) => onPrescriptionChange('osCyl', e.target.value)}
+                  onChange={(e) => onPrescriptionChange("osCyl", e.target.value)}
                 >
                   {generateCylOptions()}
                 </select>
@@ -269,7 +281,7 @@ const BifocalManualPrescription = ({
                 <select
                   className="w-full p-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-purple-500 focus:border-transparent"
                   value={prescriptionData.osAxis}
-                  onChange={(e) => onPrescriptionChange('osAxis', e.target.value)}
+                  onChange={(e) => onPrescriptionChange("osAxis", e.target.value)}
                 >
                   {generateAxisOptions()}
                 </select>
@@ -286,14 +298,16 @@ const BifocalManualPrescription = ({
                 <select
                   className="w-full p-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-purple-500 focus:border-transparent"
                   value={prescriptionData.odAdd}
-                  onChange={(e) => onPrescriptionChange('odAdd', e.target.value)}
+                  onChange={(e) => onPrescriptionChange("odAdd", e.target.value)}
                 >
                   <option value="">0.00</option>
                   {Array.from({ length: 16 }, (_, i) => {
-                    const value = ((i + 1) * 0.25).toFixed(2)
+                    const value = ((i + 1) * 0.25).toFixed(2);
                     return (
-                      <option key={value} value={value}>+{value}</option>
-                    )
+                      <option key={value} value={value}>
+                        +{value}
+                      </option>
+                    );
                   })}
                 </select>
               </div>
@@ -302,14 +316,16 @@ const BifocalManualPrescription = ({
                 <select
                   className="w-full p-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-purple-500 focus:border-transparent"
                   value={prescriptionData.osAdd}
-                  onChange={(e) => onPrescriptionChange('osAdd', e.target.value)}
+                  onChange={(e) => onPrescriptionChange("osAdd", e.target.value)}
                 >
                   <option value="">0.00</option>
                   {Array.from({ length: 16 }, (_, i) => {
-                    const value = ((i + 1) * 0.25).toFixed(2)
+                    const value = ((i + 1) * 0.25).toFixed(2);
                     return (
-                      <option key={value} value={value}>+{value}</option>
-                    )
+                      <option key={value} value={value}>
+                        +{value}
+                      </option>
+                    );
                   })}
                 </select>
               </div>
@@ -330,7 +346,7 @@ const BifocalManualPrescription = ({
               <select
                 className="w-full p-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-purple-500 focus:border-transparent"
                 value={prescriptionData.pdSph}
-                onChange={(e) => onPrescriptionChange('pdSph', e.target.value)}
+                onChange={(e) => onPrescriptionChange("pdSph", e.target.value)}
               >
                 <option value="">+20</option>
                 {generatePdOptions()}
@@ -341,7 +357,7 @@ const BifocalManualPrescription = ({
                 <select
                   className="w-full p-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-purple-500 focus:border-transparent"
                   value={prescriptionData.pdAdd}
-                  onChange={(e) => onPrescriptionChange('pdAdd', e.target.value)}
+                  onChange={(e) => onPrescriptionChange("pdAdd", e.target.value)}
                 >
                   <option value="">+20</option>
                   {generatePdOptions()}
@@ -360,7 +376,7 @@ const BifocalManualPrescription = ({
               id="twoPdNumbers"
               className="rounded border-gray-300 text-purple-600 focus:ring-purple-500"
               checked={prescriptionData.twoPdNumbers}
-              onChange={(e) => onPrescriptionChange('twoPdNumbers', e.target.checked)}
+              onChange={(e) => onPrescriptionChange("twoPdNumbers", e.target.checked)}
             />
             <label htmlFor="twoPdNumbers" className="text-sm text-gray-700">
               2 PD numbers
@@ -374,7 +390,7 @@ const BifocalManualPrescription = ({
               type="checkbox"
               id="addPrism"
               checked={prescriptionData.addPrism}
-              onChange={(e) => onPrescriptionChange('addPrism', e.target.checked)}
+              onChange={(e) => onPrescriptionChange("addPrism", e.target.checked)}
               className="rounded border-gray-300 text-purple-600 focus:ring-purple-500"
             />
             <label htmlFor="addPrism" className="text-sm text-gray-700">
@@ -386,7 +402,7 @@ const BifocalManualPrescription = ({
           {prescriptionData.addPrism && (
             <div className="space-y-4 p-4 bg-gray-50 rounded-lg">
               <h3 className="text-sm font-medium text-gray-700">Prism Values</h3>
-              
+
               <div className="grid grid-cols-2 gap-4">
                 <div className="space-y-2">
                   <label className="text-xs text-gray-500">Vertical (Δ)</label>
@@ -400,7 +416,7 @@ const BifocalManualPrescription = ({
                       placeholder="0.00"
                       className="w-full p-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-purple-500 focus:border-transparent"
                       value={prescriptionData.odVertical}
-                      onChange={(e) => onPrescriptionChange('odVertical', e.target.value)}
+                      onChange={(e) => onPrescriptionChange("odVertical", e.target.value)}
                     />
                   </div>
                   <div className="space-y-2">
@@ -413,7 +429,7 @@ const BifocalManualPrescription = ({
                       placeholder="0.00"
                       className="w-full p-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-purple-500 focus:border-transparent"
                       value={prescriptionData.osVertical}
-                      onChange={(e) => onPrescriptionChange('osVertical', e.target.value)}
+                      onChange={(e) => onPrescriptionChange("osVertical", e.target.value)}
                     />
                   </div>
                 </div>
@@ -424,7 +440,7 @@ const BifocalManualPrescription = ({
                     <select
                       className="w-full p-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-purple-500 focus:border-transparent"
                       value={prescriptionData.odBase}
-                      onChange={(e) => onPrescriptionChange('odBase', e.target.value)}
+                      onChange={(e) => onPrescriptionChange("odBase", e.target.value)}
                     >
                       <option value="">Select</option>
                       <option value="UP">UP</option>
@@ -437,7 +453,7 @@ const BifocalManualPrescription = ({
                     <select
                       className="w-full p-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-purple-500 focus:border-transparent"
                       value={prescriptionData.osBase}
-                      onChange={(e) => onPrescriptionChange('osBase', e.target.value)}
+                      onChange={(e) => onPrescriptionChange("osBase", e.target.value)}
                     >
                       <option value="">Select</option>
                       <option value="UP">UP</option>
@@ -463,7 +479,7 @@ const BifocalManualPrescription = ({
                         placeholder="0.00"
                         className="w-full p-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-purple-500 focus:border-transparent"
                         value={prescriptionData.odHorizontal}
-                        onChange={(e) => onPrescriptionChange('odHorizontal', e.target.value)}
+                        onChange={(e) => onPrescriptionChange("odHorizontal", e.target.value)}
                       />
                     </div>
                     <div className="space-y-1">
@@ -476,7 +492,7 @@ const BifocalManualPrescription = ({
                         placeholder="0.00"
                         className="w-full p-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-purple-500 focus:border-transparent"
                         value={prescriptionData.osHorizontal}
-                        onChange={(e) => onPrescriptionChange('osHorizontal', e.target.value)}
+                        onChange={(e) => onPrescriptionChange("osHorizontal", e.target.value)}
                       />
                     </div>
                   </div>
@@ -508,7 +524,7 @@ const BifocalManualPrescription = ({
         </div>
       </div>
     </div>
-  )
-}
+  );
+};
 
-export default BifocalManualPrescription
+export default BifocalManualPrescription;
