@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { X } from "lucide-react";
 
+import Cart from "./Cart";
 import OrderReview from "./OrderReview";
 import SingleVision from "./SingleVision";
 import { getIconComponent } from "../lib/icons";
@@ -28,15 +29,15 @@ const Dashboard = () => {
     setSelectedLensType(lensType.title);
   };
 
-  const handleAddToCart = () => setCurrentView("cart");
-
   const renderView = () => {
     const viewProps = {
-      onAddToCart: handleAddToCart,
+      onAddToCart: () => setCurrentView("cart"),
       onBack: () => setCurrentView("dashboard")
     };
 
-    return selectedLensType === "Frame only" ? (
+    return currentView === "cart" ? (
+      <Cart {...viewProps} />
+    ) : selectedLensType === "Frame only" ? (
       <OrderReview {...viewProps} orderData={{ lensType: selectedLensType }} />
     ) : (
       <SingleVision {...viewProps} lensType={selectedLensType} />
