@@ -61,7 +61,7 @@ const ManualPrescription = ({ onBack, lensType, onAddToCart }) => {
   useEffect(() => {
     const fetchPricingRules = async () => {
       try {
-        const pricingResponse = await fetch("/glasses/app/api/pricing-rules");
+        const pricingResponse = await fetch("/api/pricing-rules");
         if (!pricingResponse.ok) throw new Error("Failed to fetch pricing rules");
 
         const allPricingRules = await pricingResponse.json();

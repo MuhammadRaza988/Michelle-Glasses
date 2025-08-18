@@ -2,9 +2,9 @@ import { NextResponse } from "next/server";
 import { prisma } from "@/lib/db";
 
 // GET /api/lens-packages/[id] - Get a specific lens package
-export async function GET(request: Request, { params }: { params: { id: string } }) {
+export async function GET(_: Request, { params }: { params: Promise<{ id: string }> }) {
   try {
-    const { id } = params;
+    const { id } = await params;
 
     const lensPackage = await prisma.lensPackage.findUnique({
       where: { id },
@@ -36,9 +36,9 @@ export async function GET(request: Request, { params }: { params: { id: string }
 }
 
 // PUT /api/lens-packages/[id] - Update a lens package
-export async function PUT(request: Request, { params }: { params: { id: string } }) {
+export async function PUT(request: Request, { params }: { params: Promise<{ id: string }> }) {
   try {
-    const { id } = params;
+    const { id } = await params;
     const body = await request.json();
     const {
       title,
@@ -54,24 +54,23 @@ export async function PUT(request: Request, { params }: { params: { id: string }
       sortOrder
     } = body;
 
-    // Validate required fields
-    if (!title || !description || !iconName || price === undefined) {
-      return NextResponse.json({ error: "Missing required fields" }, { status: 400 });
-    }
-
     const lensPackage = await prisma.lensPackage.update({
       where: { id },
       data: {
-        title,
-        description,
-        iconName,
-        price: parseFloat(price),
-        originalPrice: originalPrice ? parseFloat(originalPrice) : null,
-        isRecommended: isRecommended || false,
-        color: color || null,
-        colors: colors || [],
-        badge: badge || null,
-        ...(lensSubtypeId && { lensSubtypeId }),
+        ...(title !== undefined && { title }),
+        ...(description !== undefined && { description }),
+        ...(iconName !== undefined && { iconName }),
+        ...(price !== undefined && {
+          price: price !== null ? parseFloat(price) : { set: undefined }
+        }),
+        ...(originalPrice !== undefined && {
+          originalPrice: originalPrice !== null ? parseFloat(originalPrice) : { set: undefined }
+        }),
+        ...(isRecommended !== undefined && { isRecommended }),
+        ...(color !== undefined && { color }),
+        ...(colors !== undefined && { colors }),
+        ...(badge !== undefined && { badge }),
+        ...(lensSubtypeId !== undefined && { lensSubtypeId }),
         ...(sortOrder !== undefined && { sortOrder })
       },
       include: {
@@ -98,9 +97,9 @@ export async function PUT(request: Request, { params }: { params: { id: string }
 }
 
 // DELETE /api/lens-packages/[id] - Delete a lens package
-export async function DELETE(request: Request, { params }: { params: { id: string } }) {
+export async function DELETE(request: Request, { params }: { params: Promise<{ id: string }> }) {
   try {
-    const { id } = params;
+    const { id } = await params;
 
     await prisma.lensPackage.delete({
       where: { id }

@@ -33,24 +33,18 @@ export async function PUT(request: Request, { params }: { params: Promise<{ id: 
   try {
     const { id } = await params;
     const body = await request.json();
-    const { name, description, sortOrder, isActive } = body;
+    const { name, description, sortOrder, isActive, iconName } = body;
 
     const lensSubtype = await prisma.lensSubtype.update({
       where: { id },
       data: {
-        name,
-        description,
-        sortOrder: sortOrder !== undefined ? sortOrder : 0,
-        isActive: isActive !== undefined ? isActive : true
+        ...(name !== undefined && { name }),
+        ...(description !== undefined && { description }),
+        ...(sortOrder !== undefined && { sortOrder }),
+        ...(isActive !== undefined && { isActive }),
+        ...(iconName !== undefined && { iconName })
       },
-      include: {
-        lensType: {
-          select: {
-            id: true,
-            title: true
-          }
-        }
-      }
+      include: { lensType: { select: { id: true, title: true } } }
     });
 
     return NextResponse.json(lensSubtype);
@@ -64,12 +58,6 @@ export async function PUT(request: Request, { params }: { params: Promise<{ id: 
 export async function DELETE(request: Request, { params }: { params: Promise<{ id: string }> }) {
   try {
     const { id } = await params;
-
-    // Soft delete by setting isActive to false
-    const lensSubtype = await prisma.lensSubtype.update({
-      where: { id },
-      data: { isActive: false }
-    });
 
     return NextResponse.json({ message: "Lens subtype deleted successfully" });
   } catch (error) {

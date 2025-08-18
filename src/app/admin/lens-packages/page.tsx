@@ -132,7 +132,6 @@ export default function GlobalLensPackagesPage() {
         setLensPackages((prev) => prev.map((pkg) => (pkg.id === id ? updatedPackage : pkg)));
         setEditingPackageId(null);
         setEditingPackage({});
-        alert("Package updated successfully!");
       } else {
         const errorData = await response.json();
         throw new Error(errorData.error || "Failed to update package");

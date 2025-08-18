@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import { prisma } from "@/lib/db";
 
-// GET /api/lens-types - Get all lens types
+// GET /api/lens-types - Get all active lens types
 export async function GET() {
   try {
     const lensTypes = await prisma.lensType.findMany({

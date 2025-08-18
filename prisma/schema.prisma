@@ -162,6 +162,7 @@ model LensSubtype {
   id           String        @id @default(cuid())
   name         String
   description  String?
+  iconName     String        @default("default-icon")
   isActive     Boolean       @default(true)
   sortOrder    Int           @default(0)
   createdAt    DateTime      @default(now())

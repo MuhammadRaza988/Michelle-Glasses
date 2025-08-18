@@ -1,14 +1,12 @@
 import { NextResponse } from "next/server";
 import { prisma } from "@/lib/db";
 
-// GET /api/lens-packages - Get all lens packages or filter by lensSubtypeId
 export async function GET(request: Request) {
   try {
     const { searchParams } = new URL(request.url);
     const lensSubtypeId = searchParams.get("lensSubtypeId");
 
     const where = lensSubtypeId ? { lensSubtypeId } : {};
-
     const lensPackages = await prisma.lensPackage.findMany({
       where,
       include: {

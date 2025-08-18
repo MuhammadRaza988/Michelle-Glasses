@@ -1,10 +1,19 @@
 import { NextResponse } from "next/server";
 import { prisma } from "@/lib/db";
 
-// GET /api/lens-subtypes - Get all lens subtypes
-export async function GET() {
+// GET /api/lens-subtypes - Get all active lens subtypes
+export async function GET(request: Request) {
   try {
+    const { searchParams } = new URL(request.url);
+    const lensTypeId = searchParams.get("lensTypeId");
+
+    const where = {
+      isActive: true,
+      ...(lensTypeId && { lensTypeId })
+    };
+
     const lensSubtypes = await prisma.lensSubtype.findMany({
+      where,
       include: {
         lensType: {
           select: {
